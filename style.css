@@ -1,0 +1,152 @@
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+* {
+    margin: 0;
+}
+
+:root {
+    --color-border-supervisor: hsl(180, 62%, 55%);
+    --color-border-teambuilder: hsl(0, 78%, 62%);
+    --color-border-karma: hsl(34, 97%, 64%);
+    --color-border-calculator: hsl(212, 86%, 64%);
+    --color-text: hsl(212, 6%, 44%);
+    --color-headings: hsl(234, 12%, 34%);
+    --color-background: hsl(0, 0%, 100%);
+    --color-shadow: hsl(213 47% 67% / 0.35);
+}
+
+body {
+    line-height: 1.5;
+    font-size: 0.9375rem; 
+    font-family: 'Poppins', sans-serif;
+    font-weight: 400;
+    display: grid;
+    place-items: center;
+    min-height: 100vh;
+    padding-inline: 2.0625rem;
+    padding-block: 3.125rem 0.75rem; 
+    background: var(--color-background);
+    color: var(--color-text);
+}
+
+h1, h2 {
+    color: var(--color-headings);
+}
+
+h1 {
+    font-size: clamp(1.5rem, 1.19rem + 1.52vw , 2.25rem);
+    margin-block-end: 1rem;
+    font-weight: 200;
+}
+
+span, h2 {
+    font-weight: 600;
+}
+
+header p, header h1 {
+    text-align: center;
+}
+
+header p {
+    margin-block-end: 3.75rem;
+}
+
+h2 {
+    font-size: 1.3125rem; 
+    margin-block-end: 0.3125rem; 
+}
+
+.card-container article {
+    display: flex;
+    flex-direction: column;
+    border-radius: 8px;
+    padding-inline: 2.0625rem 2.8125rem;
+    padding-block: 1.6875rem 2.5rem;
+    margin-block-end: 2.1875rem;
+    box-shadow: 0px 15px 30px -10px var(--color-shadow);
+    position: relative;
+    overflow: hidden;
+    max-width: 23rem;
+    margin-inline: auto;
+}
+
+article p {
+    margin-block-end: 2.1875rem;
+    font-size: 0.8125rem; 
+}
+
+.card-container article::before {
+    content: "";
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline: 0;
+    height: 4px;
+}
+
+.supervisor::before {
+    background-color: var(--color-border-supervisor);
+}
+
+.team-builder::before {
+    background-color: var(--color-border-teambuilder);
+}
+
+.karma::before {
+    background-color: var(--color-border-karma);
+}
+
+.calculator::before {
+    background-color: var(--color-border-calculator);
+}
+
+.card-container article img {
+    align-self: flex-end;
+    margin-inline-end: -0.8125rem; 
+}
+
+@media (min-width: 64rem) {
+    header {
+        max-width: 33.75rem;
+        margin-inline: auto;
+    }
+
+    h1 span {
+        display: block;
+    }
+
+    .card-container {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        grid-template-areas:
+            "supervisor team calculator"
+            "supervisor karma calculator";
+        gap: 1.875rem;
+        align-items: center;
+        max-width: 69.375rem;
+        margin-inline: auto;
+        margin-block-end: 6.25rem;
+    }
+
+    .card-container article {
+        margin-block-end: 0;
+        max-width: 100%;
+    }
+
+    .supervisor {
+        grid-area: supervisor;
+    }
+
+    .team-builder {
+        grid-area: team;
+    }
+
+    .karma {
+        grid-area: karma;
+    }
+
+    .calculator {
+        grid-area: calculator;
+    }
+}
